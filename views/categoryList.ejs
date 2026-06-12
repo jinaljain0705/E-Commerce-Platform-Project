@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div style="padding: 40px; font-family: sans-serif; max-width: 1200px; margin: 0 auto; display: flex; gap: 60px;">
+    
+    <div style="flex: 1.5;">
+        <h2>Active Tree Category Nodes</h2>
+        <ul style="padding-left: 20px; font-size: 16px; line-height: 2;">
+            <% categories.forEach(cat => { %>
+                <li style="margin-bottom: 12px; color: #222;">
+                    <strong><%= cat.name %></strong>
+                    <% if (user && user.role === 'admin') { %>
+                        <form action="/categories/delete/<%= cat._id %>" method="POST" style="display:inline; margin-left:20px;">
+                            <button type="submit" style="background:#ff2e63; color:white; border:none; padding:4px 10px; border-radius:3px; cursor:pointer; font-size:12px; font-weight:bold;">Purge Node</button>
+                        </form>
+                    <% } %>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+
+    <div style="flex: 1; background: #f9f9f9; padding: 25px; border-radius: 6px; border: 1px solid #eee; height: fit-content;">
+        <h3>Append Category Structural Node</h3>
+        <% if (user && user.role === 'admin') { %>
+            <form action="/categories" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" name="name" placeholder="Unique Structural Node Label" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="submit" style="padding: 10px; background: #1a1a1a; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Commit Node Entry</button>
+            </form>
+        <% } else { %>
+            <div style="color: #856404; background-color: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 4px; font-size: 14px; line-height: 1.4;">
+                🔒 <strong>Authorization Warning:</strong> Structural modification mutations to category models require an active token payload bearing an explicit <strong>admin</strong> role attribute configuration.
+            </div>
+        <% } %>
+    </div>
+</div>
+<%- include('partials/footer') %>

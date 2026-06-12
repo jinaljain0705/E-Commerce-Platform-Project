@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="container">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Dashboard</p>
+      <h1>E-Commerce Platform</h1>
+    </div>
+    <a class="button" href="/products">View Products</a>
+  </div>
+
+  <section class="grid">
+    <article class="card product-card">
+      <h3>Products</h3>
+      <p>Browse all products, filter them by category, and manage your own listings.</p>
+      <a class="button secondary" href="/products">Open Products</a>
+    </article>
+
+    <article class="card product-card">
+      <h3>My Products</h3>
+      <p>View products added by the logged-in user with multi-user ownership support.</p>
+      <a class="button secondary" href="/products/my">Open My Products</a>
+    </article>
+
+    <article class="card product-card">
+      <h3>Categories</h3>
+      <p>Admins can add, update, and delete categories used by product records.</p>
+      <a class="button secondary" href="/categories">Open Categories</a>
+    </article>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

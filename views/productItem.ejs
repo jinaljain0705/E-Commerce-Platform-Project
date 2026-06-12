@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div style="max-width: 700px; margin: 50px auto; padding: 30px; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+    <h2 style="margin-top: 0; border-bottom: 2px solid #00adb5; padding-bottom: 10px;"><%= product.title %></h2>
+    <p style="font-size: 24px; color: #00adb5; font-weight: bold; margin: 15px 0;">Market Worth Value: $<%= product.price %></p>
+    <p><strong>System Category Link Node:</strong> <%= product.category ? product.category.name : 'Orphan Link' %></p>
+    <p style="font-size: 14px; color: #666;"><strong>Database Contributor Node Origin:</strong> <%= product.createdBy.username %> (<span style="font-family: monospace; font-size: 12px;"><%= product.createdBy._id %></span>)</p>
+    
+    <div style="background: #fcfcfc; border-left: 4px solid #1a1a1a; padding: 20px; margin: 25px 0; border-radius: 2px;">
+        <h4 style="margin-top:0;">Description Manifest Data:</h4>
+        <p style="line-height: 1.6; color: #333;"><%= product.description || 'No system metadata description text supplied for this database element.' %></p>
+    </div>
+    
+    <a href="/products" style="color: #1a1a1a; font-weight: bold; text-decoration: none;">&larr; Return to Marketplace Node Stream</a>
+</div>
+<%- include('partials/footer') %>

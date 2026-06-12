@@ -1,0 +1,145 @@
+/* Base Layout Reset Configuration */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Global Typography Elements */
+h1, h2, h3, h4 {
+    color: #222;
+    font-weight: 600;
+}
+
+a {
+    color: #00adb5;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: #007c82;
+}
+
+/* Structural Layout Wrapper */
+.container {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Interactive Form Component UI Definitions */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background-color: #fff;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00adb5;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 173, 181, 0.2);
+}
+
+/* Global Control Button Schemes */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-size: 14px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: #00adb5;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #007c82;
+}
+
+.btn-dark {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.btn-dark:hover {
+    background-color: #333;
+}
+
+.btn-danger {
+    background-color: #ff2e63;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #d62250;
+}
+
+/* Tabular Presentation Framework Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 18px;
+    border: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background-color: #1a1a1a;
+    color: white;
+    font-weight: 500;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Status Notifications Layout Modules */
+.alert-error {
+    background-color: #ffeef2;
+    border-left: 4px solid #ff2e63;
+    color: #ff2e63;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 14px;
+}

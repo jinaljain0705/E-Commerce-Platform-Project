@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div style="max-width: 500px; margin: 40px auto; padding: 30px; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif;">
+    <h2 style="margin-top: 0;">Publish Product Asset</h2>
+    <form action="/products/create" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Product Catalog Title</label>
+            <input type="text" name="title" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Price Point ($)</label>
+            <input type="number" name="price" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Category Model Mapping Relation</label>
+            <select name="category" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                <% categories.forEach(cat => { %>
+                    <option value="<%= cat._id %>"><%= cat.name %></option>
+                <% }) %>
+            </select>
+        </div>
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Description Parameters Block</label>
+            <textarea name="description" rows="5" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"></textarea>
+        </div>
+        <button type="submit" style="padding: 12px; background: #00adb5; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px;">Write to DB Matrix</button>
+    </form>
+</div>
+<%- include('partials/footer') %>
